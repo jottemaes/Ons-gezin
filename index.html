@@ -5,7 +5,9 @@
 <script>
 const standard=[{name:'Vaatwas',emoji:'🍽️',pay:.5},{name:'Handdoeken',emoji:'🧺',pay:.5},{name:'Kamer opruimen',emoji:'🧸',pay:0},{name:'Tafel dekken',emoji:'🍴',pay:0}];
 let db=JSON.parse(localStorage.getItem('onsgezin')||'null')||{people:['Mama','Papa','Elodie','Leonie'],tasks:standard,logs:[],pin:null,selected:0,leonieRewards:0};
-for(const p of ['Mama','Papa'])if(!db.people.includes(p))db.people.unshift(p);\ndb.people=db.people.map(p=>p==='Kind 1'?'Elodie':p==='Kind 2'?'Leonie':p);\ndb.leonieRewards=db.leonieRewards||0;
+for(const p of ['Mama','Papa'])if(!db.people.includes(p))db.people.unshift(p);
+db.people=db.people.map(p=>p==='Kind 1'?'Elodie':p==='Kind 2'?'Leonie':p);
+db.leonieRewards=db.leonieRewards||0;
 db.selected=0;
 function save(){localStorage.setItem('onsgezin',JSON.stringify(db));render()}
 function euro(n){return '€'+Number(n||0).toFixed(2).replace('.',',')}
